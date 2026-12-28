@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameCraft: Master the art of visual storytelling</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-xl fixed-top py-3">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home"><i class="bi bi-film"></i> FRAMECRAFT</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Courses</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#courses">Featured courses</a></li>
+              <li><a class="dropdown-item" href="#tutorials">Free previews</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#cat-0">Video Editing</a></li>
+              <li><a class="dropdown-item" href="#cat-1">Photo Editing</a></li>
+              <li><a class="dropdown-item" href="#cat-2">Motion Graphics</a></li>
+              <li><a class="dropdown-item" href="#cat-3">Cinematography</a></li>
+              <li><a class="dropdown-item" href="#cat-4">Graphic Design</a></li>
+              <li><a class="dropdown-item" href="#cat-5">AI Creative Tools</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="#cat-0">Video Editing</a></li>
+          <li><a class="nav-link" href="#cat-1">Photo Editing</a></li>
+          <li><a class="nav-link" href="#cat-2">Motion Graphics</a></li>
+          <li><a class="nav-link" href="#tutorials">Free Tutorials</a></li>
+          <li><a class="nav-link" href="#about">About Us</a></li>
+          <li><a class="nav-link" href="#" data-info="Login">Login</a></li>
+          <li class="ms-xl-2"><a class="btn btn-go btn-sm" href="#courses">Get Started</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <h1>Master the Art of Visual Storytelling.</h1>
+            <p class="lead mute my-4">
+              Learn professional video editing, photo manipulation, cinematic color grading and creative design through practical, expert-led recorded courses.
+            </p>
+            <a class="btn btn-go me-2 mb-2" href="#courses">Explore Courses</a>
+            <a class="btn btn-outline-light mb-2" href="#tutorials"><i class="bi bi-play-fill"></i> Watch Free Preview</a>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="editor-shell">
+              <div class="editor-screen">
+                <img src="https://images.unsplash.com/photo-1781888681811-332968760c2a?w=1200&q=80" alt="Landscape before color grading">
+                <img class="graded-image" id="graded" src="https://images.unsplash.com/photo-1781888681811-332968760c2a?w=1200&q=80" alt="Landscape after color grading">
+                <span class="compare-line" id="split"></span>
+              </div>
+
+              <label class="d-flex gap-2 small mute mt-2">
+                Original
+                <input type="range" class="form-range" id="grade" value="50" aria-label="Compare original and graded image">
+                Graded
+              </label>
+
+              <div class="timeline" aria-hidden="true">
+                <span class="timeline-head"></span>
+                <div class="timeline-track"><b style="width:28%"></b><b style="width:18%"></b><b style="width:34%"></b><b style="width:18%"></b></div>
+                <div class="timeline-track"><b style="width:12%"></b><b style="width:40%"></b><b style="width:25%"></b></div>
+                <div class="timeline-track alt"><b style="width:65%"></b><b style="width:33%"></b></div>
+              </div>
+
+              <div class="color-controls d-none d-md-block" aria-hidden="true">
+                <span class="wheel"></span>
+                <span class="wheel"></span>
+                <span class="wheel"></span>
+                <div class="small text-center">Lift, gamma, gain</div>
+              </div>
+            </div>
+            <div class="row g-2 mt-2" id="strip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <h2>Pick your craft</h2>
+        <p class="mute mb-5">Six paths, from first cut to final grade.</p>
+        <div class="row g-4" id="cats"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="section-coal">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+          <div>
+            <h2>Featured courses</h2>
+            <p class="mute m-0">Sample listings with demonstration prices and ratings.</p>
+          </div>
+          <button class="btn btn-outline-light" data-info="All courses">View All Courses</button>
+        </div>
+        <div class="row g-4" id="courseGrid"></div>
+      </div>
+    </section>
+
+    <section class="light" id="about">
+      <div class="container">
+        <h2 class="mb-5">Why learn with us?</h2>
+        <div class="row g-4" id="why"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="pic portrait">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1779896412277-c4fd15c7a89c?w=900&q=80" alt="Video editing software on a monitor">
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="mb-4">From Beginner to Professional Creator.</h2>
+            <div id="steps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-coal" id="instructors">
+      <div class="container">
+        <h2>Meet your instructors</h2>
+        <p class="mute mb-5">Placeholder profiles for demonstration.</p>
+        <div class="row g-4" id="team"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Student stories</h2>
+        <p class="mute mb-4">Sample testimonials. Replace with real, permitted reviews before launch.</p>
+        <div id="slider" class="carousel slide">
+          <div class="carousel-inner" id="quotes"></div>
+          <div class="mt-3">
+            <button class="btn btn-outline-light" data-bs-target="#slider" data-bs-slide="prev" aria-label="Previous"><i class="bi bi-arrow-left"></i></button>
+            <button class="btn btn-outline-light" data-bs-target="#slider" data-bs-slide="next" aria-label="Next"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light py-5">
+      <div class="container text-center">
+        <div class="row g-4" id="stats"></div>
+        <small class="mute">Demonstration figures, not real platform data.</small>
+      </div>
+    </section>
+
+    <section id="tutorials">
+      <div class="container">
+        <h2>Free tutorials</h2>
+        <p class="mute mb-5">Try a short lesson before you buy.</p>
+        <div class="row g-4" id="tuts"></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2 class="display-4">Your Creative Journey Starts Here.</h2>
+        <p class="lead col-lg-6 mb-4">Stop watching others create. Start creating something extraordinary.</p>
+        <a class="btn btn-go" href="#courses">Explore All Courses</a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container faq-container">
+        <h2 class="mb-4">Common questions</h2>
+        <div class="accordion" id="acc"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="brand"><i class="bi bi-film"></i> FRAMECRAFT</div>
+          <p class="mute mt-3">A creative academy for editors, photographers and designers who learn by making.</p>
+          <form id="news" class="input-group">
+            <input type="email" required class="form-control" placeholder="Your email" aria-label="Email for newsletter">
+            <button class="btn btn-go">Subscribe</button>
+          </form>
+          <p id="msg" class="small mt-2" role="status"></p>
+          <div class="fs-5 d-flex gap-3">
+            <a href="https://instagram.com" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://youtube.com" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="https://vimeo.com" aria-label="Vimeo"><i class="bi bi-vimeo"></i></a>
+            <a href="https://linkedin.com" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-8"><div class="row" id="links"></div></div>
+      </div>
+      <p class="mute small mt-5 mb-0">© <span id="yr"></span> FrameCraft. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="box" tabindex="-1" aria-labelledby="bt">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bt"></h5>
+          <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="bb"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
